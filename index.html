@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Премиум Портфолио</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Плавная прокрутка */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Общие стили */
+body {margin:0;font-family:'Poppins',sans-serif;background:#0f0f0f;color:white;overflow-x:hidden;}
+header {display:flex;justify-content:space-between;padding:20px 50px;position:fixed;width:100%;background:rgba(0,0,0,0.8);z-index:1000;transition:0.3s;}
+nav a {color:white;margin-left:20px;text-decoration:none;font-weight:600;transition:0.3s;}
+nav a:hover {color:#00ff99;}
+.hero {height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:50px;text-align:center;background:linear-gradient(135deg,#111,#000);}
+.hero h1 {font-size:60px;margin:0;animation:fadeInUp 1s ease forwards;opacity:0;}
+.hero p {color:#aaa;max-width:600px;margin-top:20px;animation:fadeInUp 1.2s ease forwards;opacity:0;}
+.hero .btn {display:inline-block;margin-top:30px;padding:20px 50px;background:#00ff99;color:black;border-radius:12px;text-decoration:none;font-weight:bold;font-size:18px;transition:0.3s;animation:fadeInUp 1.4s ease forwards;opacity:0;}
+.hero .btn:hover {transform:scale(1.05);}
+@keyframes fadeInUp {0%{opacity:0;transform:translateY(20px);}100%{opacity:1;transform:translateY(0);}}
+
+section {padding:100px 50px;}
+.cards {display:flex;gap:20px;flex-wrap:wrap;justify-content:center;}
+.card {background:#1a1a1a;padding:25px;border-radius:15px;width:280px;transition:0.3s;color:white;text-decoration:none;cursor:pointer;position:relative;}
+.card:hover {transform:translateY(-10px);box-shadow:0 15px 30px rgba(0,255,153,0.4);}
+.card h3 {margin-top:0;}
+.card p {color:#aaa;}
+.card .overlay {position:absolute;top:0;left:0;width:100%;height:100%;border-radius:15px;background:rgba(0,255,153,0.1);opacity:0;transition:0.3s;}
+.card:hover .overlay {opacity:1;}
+
+.contact-link {display:block;margin-top:30px;padding:20px 0;background:#00ff99;color:black;border-radius:12px;text-align:center;font-weight:bold;text-decoration:none;font-size:18px;transition:0.3s;}
+.contact-link:hover {transform:scale(1.05);}
+
+.form {display:flex;flex-direction:column;max-width:500px;gap:15px;margin:0 auto;}
+.form input,.form textarea {padding:15px;border-radius:10px;border:none;width:100%;box-sizing:border-box;font-size:16px;}
+.form button {padding:15px;background:#00ff99;border:none;border-radius:10px;font-weight:bold;cursor:pointer;font-size:18px;transition:0.3s;align-self:center;}
+.form button:hover {transform:scale(1.05);}
+
+/* Красивое уведомление после заявки */
+.popup {
+  position: fixed;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%) scale(0.9);
+  background: linear-gradient(135deg,#00ff99,#00cc66);
+  color: black;
+  padding: 20px 35px;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 16px;
+  display: none;
+  z-index: 1000;
+  box-shadow: 0 10px 25px rgba(0,255,153,0.4);
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+.popup.show {
+  display: block;
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+</style>
+</head>
+<body>
+
+<header>
+<div>PORTFOLIO</div>
+<nav>
+<a href="#hero">Главная</a>
+<a href="#services">Услуги</a>
+<a href="#portfolio">Портфолио</a>
+<a href="#contacts">Контакты</a>
+</nav>
+</header>
+
+<section class="hero" id="hero">
+<h1>Привет! Я делаю сайты</h1>
+<p>Современные, быстрые и эффектные решения для бизнеса. Помогаю привлечь клиентов через интернет.</p>
+<a class="btn" href="#contacts">Связаться</a>
+</section>
+
+<section id="services">
+<h2>Услуги</h2>
+<div class="cards">
+<div class="card"><h3>Сайт-визитка</h3><p>Простой и современный сайт для бизнеса</p><div class="overlay"></div></div>
+<div class="card"><h3>Лендинг</h3><p>Продающая страница для вашего продукта</p><div class="overlay"></div></div>
+<div class="card"><h3>Редизайн</h3><p>Обновление дизайна и интерфейса</p><div class="overlay"></div></div>
+</div>
+</section>
+
+<section id="portfolio">
+<h2>Портфолио</h2>
+<div class="cards">
+<div class="card"><h3>Барбершоп</h3><p>+30% клиентов</p><div class="overlay"></div></div>
+<div class="card"><h3>Фитнес лендинг</h3><p>Первые заявки за 2 дня</p><div class="overlay"></div></div>
+<a href="https://tazik12.github.io/-_/" target="_blank" style="text-decoration:none;color:inherit;">
+<div class="card"><h3>Сайт маникюра</h3><p>Онлайн запись к мастеру</p><div class="overlay"></div></div>
+</a>
+</div>
+</section>
+
+<section>
+<h2>Почему я</h2>
+<div class="cards">
+<div class="card"><h3>Быстро</h3><p>2-5 дней</p><div class="overlay"></div></div>
+<div class="card"><h3>Красиво</h3><p>Современный дизайн</p><div class="overlay"></div></div>
+<div class="card"><h3>Недорого</h3><p>Доступные цены</p><div class="overlay"></div></div>
+</div>
+</section>
+
+<section>
+<h2>Как я работаю</h2>
+<div class="cards">
+<div class="card"><h3>1. Обсуждение</h3><p>Ты рассказываешь задачу</p><div class="overlay"></div></div>
+<div class="card"><h3>2. Разработка</h3><p>Я делаю сайт</p><div class="overlay"></div></div>
+<div class="card"><h3>3. Готово</h3><p>Ты получаешь результат</p><div class="overlay"></div></div>
+</div>
+</section>
+
+<section>
+<h2>Оставить заявку</h2>
+<form class="form">
+<input placeholder="Имя" required>
+<input placeholder="Контакт" required>
+<textarea placeholder="Что нужно" required></textarea>
+<button>Отправить</button>
+</form>
+</section>
+
+<section id="contacts">
+<h2>Контакты</h2>
+<a class="contact-link" href="https://t.me/vova_terminator" target="_blank">Написать в Telegram</a>
+</section>
+
+<div id="popup" class="popup">Заявка отправлена 🚀</div>
+
+<script>
+const TOKEN = "8759650783:AAHnLt1KtGOlKkfmK1dFz-6-Povlf-te14Y";
+const CHAT_ID = "6364756388";
+
+const popup = document.getElementById('popup');
+
+document.querySelector('.form').addEventListener('submit', function(e){
+  e.preventDefault();
+  let name = this.querySelectorAll('input')[0].value;
+  let contact = this.querySelectorAll('input')[1].value;
+  let text = this.querySelector('textarea').value;
+  let message = `Новая заявка\nИмя: ${name}\nКонтакт: ${contact}\nЗадача: ${text}`;
+
+  fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`, {
+    method: 'POST',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({chat_id: CHAT_ID, text: message})
+  })
+  .then(() => {
+    popup.classList.add('show');
+    setTimeout(() => { popup.classList.remove('show'); }, 3000);
+    this.reset();
+  });
+});
+</script>
+
+</body>
+</html>
